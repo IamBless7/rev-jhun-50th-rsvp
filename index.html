@@ -325,90 +325,34 @@
     opacity:0.6; cursor:not-allowed; transform:none;
   }
 
-  /* ---------- RSVP form ---------- */
-  .rsvp-form{
+  /* ---------- Embedded Google Form ---------- */
+  .form-embed-wrap{
     z-index:3;
-    width:min(360px, 92vw);
+    width:min(420px, 94vw);
     display:flex;
     flex-direction:column;
-    gap:14px;
+    align-items:center;
+    gap:12px;
     margin-top:4px;
   }
-  .field label.field-label{
-    display:block;
-    text-align:left;
-    font-size:11px;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    color:var(--gold-soft);
-    margin-bottom:6px;
-  }
-  .field input[type="text"],
-  .field select{
-    width:100%;
-    padding:12px 14px;
-    background:rgba(255,255,255,0.04);
-    border:1px solid rgba(212,175,55,0.35);
-    border-radius:2px;
-    color:var(--cream);
-    font-family:'Manrope', sans-serif;
-    font-size:14px;
-    outline:none;
-    transition:border-color 0.2s ease, background 0.2s ease;
-  }
-  .field select{
-    -webkit-appearance:none;
-    appearance:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d4af37' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
-    background-repeat:no-repeat;
-    background-position:right 14px center;
-    background-size:16px;
-  }
-  .field select option{background:var(--black); color:var(--cream);}
-  .field input[type="text"]::placeholder{color:rgba(216,205,184,0.5);}
-  .field input[type="text"]:focus,
-  .field select:focus{
-    border-color:var(--gold-bright);
-    background:rgba(255,255,255,0.07);
-  }
-
-  .attend-toggle{
-    display:flex;
-    gap:10px;
-  }
-  .attend-toggle label{
-    flex:1;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    padding:12px 8px;
-    border:1px solid rgba(212,175,55,0.35);
-    border-radius:2px;
+  .form-embed-label{
     font-size:12.5px;
+    letter-spacing:0.06em;
     color:var(--ink);
-    cursor:pointer;
-    transition:border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    text-align:center;
   }
-  .attend-toggle input{accent-color:var(--gold-bright);}
-  .attend-toggle label:has(input:checked){
-    border-color:var(--gold-bright);
-    background:rgba(212,175,55,0.1);
-    color:var(--champagne);
-  }
-
-  .rsvp-success{
-    z-index:3;
-    width:min(360px, 92vw);
-    padding:22px;
+  .form-embed-frame{
+    width:100%;
     border:1px solid rgba(212,175,55,0.4);
-    border-radius:4px;
-    background:rgba(212,175,55,0.07);
-    font-family:'Playfair Display', serif;
-    font-style:italic;
-    font-size:16px;
-    color:var(--champagne);
-    line-height:1.5;
+    border-radius:6px;
+    overflow:hidden;
+    background:var(--cream);
+    box-shadow:0 16px 40px rgba(0,0,0,0.45);
+  }
+  .form-embed-frame iframe{
+    display:block;
+    border:none;
+    width:100%;
   }
 
   .footer-note{
@@ -549,34 +493,20 @@
       This is a surprise birthday celebration — please don't spoil the fun!
     </p>
 
-    <form id="rsvpForm" class="rsvp-form reveal d6">
-      <div class="field">
-        <label class="field-label" for="rsvpName">Your name</label>
-        <input type="text" id="rsvpName" name="name" placeholder="Full name" required>
+    <div class="form-embed-wrap reveal d6">
+      <p class="form-embed-label">Please fill out the form below to confirm your attendance</p>
+      <div class="form-embed-frame">
+        <iframe
+          src="https://docs.google.com/forms/d/e/1FAIpQLScz7IKBrVbbnXAuRkW3G_j_Pu7t9NSUMAXgS68lrbZIP8YAbg/viewform?embedded=true"
+          width="100%"
+          height="900"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          title="RSVP Form">
+          Loading…
+        </iframe>
       </div>
-      <div class="field">
-        <label class="field-label" for="rsvpGuests">Number attending</label>
-        <select id="rsvpGuests" name="guests" required>
-          <option value="" disabled selected>Select number of guests</option>
-          <option value="1">Just me (1)</option>
-          <option value="2">2 guests</option>
-          <option value="3">3 guests</option>
-          <option value="4">4 guests</option>
-          <option value="5+">5 or more</option>
-        </select>
-      </div>
-      <div class="attend-toggle">
-        <label><input type="radio" name="attending" value="Yes" required> Yes, I'll be there!</label>
-        <label><input type="radio" name="attending" value="No"> Can't make it</label>
-      </div>
-      <button type="submit" class="rsvp-btn">
-        Confirm My Attendance
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-      </button>
-    </form>
-
-    <div id="rsvpSuccess" class="rsvp-success reveal" hidden>
-      🎉 Thank you! Your RSVP has been received. See you at the celebration!
     </div>
 
     <p class="footer-note reveal d6">With love — the celebration committee</p>
@@ -585,44 +515,6 @@
 </div>
 
 <script>
-  // ===== CONFIG: paste your Google Apps Script Web App URL here =====
-  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEZJFHPgKPRRM3Qw0IYxTd9mpQTHU93G79gaJZodNLTNnL340dtIC_hPeyDGuD0yaX/exec";
-  // ====================================================================
-
-  const rsvpForm = document.getElementById('rsvpForm');
-  const rsvpSuccess = document.getElementById('rsvpSuccess');
-
-  if(rsvpForm){
-    rsvpForm.addEventListener('submit', function(e){
-      e.preventDefault();
-
-      if(!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.indexOf('PASTE_YOUR') !== -1){
-        alert('RSVP is not connected yet. Add your Google Apps Script Web App URL in the page code (GOOGLE_SCRIPT_URL) to start receiving responses.');
-        return;
-      }
-
-      const submitBtn = rsvpForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn.innerHTML;
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'Sending...';
-
-      const data = new FormData(rsvpForm);
-
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        body: data
-      }).then(function(){
-        rsvpForm.hidden = true;
-        rsvpSuccess.hidden = false;
-      }).catch(function(){
-        alert('Something went wrong sending your RSVP. Please try again.');
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalText;
-      });
-    });
-  }
-
   const funnel = document.getElementById('funnel');
   const dots = document.querySelectorAll('.dot');
   const pages = document.querySelectorAll('.page');
